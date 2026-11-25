@@ -517,6 +517,7 @@ tr td.cell-transfer{background:#d8f5a8!important;font-weight:600}
 <!-- Firebase compat SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 </head>
 <body>
 
@@ -526,14 +527,10 @@ tr td.cell-transfer{background:#d8f5a8!important;font-weight:600}
     <div class="auth-card">
       <div class="card-logo"><img src="data:image/png;base64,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" alt="ロゴ"></div>
       <div class="card-title">生徒カルテ</div>
-      <div class="card-sub">IDとパスワードでログイン</div>
-      <div class="err-box" id="loginErr">IDまたはパスワードが違います</div>
-      <div class="fg"><label>ID</label><input type="text" id="loginEmail" placeholder="IDを入力" autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()"></div>
-      <div class="fg"><label>パスワード</label><input type="password" id="loginPass" placeholder="パスワードを入力" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
-      <button class="big-btn" onclick="doLogin()">ログイン</button>
-      <div style="display:flex;justify-content:flex-end;margin-top:14px">
-        <button class="tlink" style="color:var(--text-sub);font-size:12px" onclick="showScreen('screen-admin-login')">⚙️ 管理者</button>
-      </div>
+      <div class="card-sub">iGOのGoogleアカウントでログイン</div>
+      <div class="err-box" id="loginErr"></div>
+      <button class="big-btn" id="googleLoginBtn" onclick="doGoogleLogin()">Googleでログイン</button>
+      <div style="font-size:12px;color:var(--text-sub);margin-top:14px;line-height:1.6;text-align:center">登録されたアカウントだけが利用できます。<br>使えない場合は、システム担当（佐藤）に連絡してください。</div>
     </div>
   </div>
 </div>
@@ -1235,19 +1232,10 @@ tr td.cell-transfer{background:#d8f5a8!important;font-weight:600}
 // Firebaseプロジェクト作成後、下記をあなたの設定値に書き換えてください
 // https://console.firebase.google.com/ → プロジェクト設定 → マイアプリ → SDK設定
 // =============================================
-// 【重要】Firestore セキュリティルール設定
-// Firebase Console → Firestore → Rules タブで以下を設定・公開してください:
-//
-// rules_version = '2';
-// service cloud.firestore {
-//   match /databases/{database}/documents {
-//     match /{document=**} {
-//       allow read, write: if true;
-//     }
-//   }
-// }
-//
-// ルールが設定されていないと「permission-denied」エラーで同期できません。
+// 【重要】Firestore セキュリティルール
+// データベースは「登録したGoogleアカウントでログインした人」だけが読み書きできる設定にしています。
+// ルールを「allow read, write: if true」のような誰でも読める設定に戻さないでください。
+// 利用者の追加・削除は、Firestoreの allowedUsers コレクションで行います（ドキュメントID＝メールアドレス、classroom＝教室ID）。
 // ============================================
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyCmV8v08b6bb0G9lDlJKdSu1eajIxaH9Rc",
@@ -1260,6 +1248,7 @@ const FIREBASE_CONFIG = {
 };
 
 let _db = null;
+let _auth = null;
 // ---- 同期状態バッジ管理 ----
 function _setSyncStatus(state, text){
   const dot=document.getElementById("syncDot");
@@ -1285,9 +1274,11 @@ function _setSyncStatus(state, text){
     _db = firebase.firestore();
     // オフライン永続化を有効化（ネットワーク切断時もキャッシュから読める）
     _db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+    _auth = firebase.auth();
     console.info("Firebase接続成功 ✅");
-    _setSyncStatus("ing","接続中…");
-    _syncFromFirebase();
+    _setSyncStatus("off","");
+    // Googleログインの状態を監視（ログイン済みならそのまま教室に入る）
+    _auth.onAuthStateChanged(user=>{ if(user) _onAuthUser(user); });
   } catch(e){
     console.warn("Firebase初期化エラー:", e);
     _setSyncStatus("err","接続エラー");
@@ -1434,36 +1425,15 @@ async function forceSyncNow(){
     console.warn("強制同期エラー:", e);
     _setSyncStatus("err","同期エラー ⚠");
     if(e.code==="permission-denied"){
-      showToast("⚠️ Firestoreルールエラー: Firebase ConsoleでRulesを「allow read, write: if true」にしてください");
+      showToast("⚠️ 権限がありません。もう一度ログインするか、システム担当に連絡してください");
     } else {
       showToast("⚠️ 同期エラー: "+e.message);
     }
   }
 }
 
-// 起動時にFirestoreからアカウント・管理者パスワードをローカルに同期
-async function _syncFromFirebase(){
-  if(!_db) return;
-  try{
-    const snap = await _db.collection("accounts").get();
-    const accounts = [];
-    snap.forEach(d => accounts.push(d.data()));
-    if(accounts.length > 0) localStorage.setItem("accounts", JSON.stringify(accounts));
-    const adminDoc = await _db.doc("meta/admin").get();
-    if(adminDoc.exists && adminDoc.data().adminPass)
-      localStorage.setItem("adminPass", adminDoc.data().adminPass);
-    _setSyncStatus("ok","接続OK ✓");
-  } catch(e){
-    console.warn("Firebase起動時同期エラー:", e);
-    if(e.code==="permission-denied"){
-      _setSyncStatus("err","ルール設定必要");
-      // 3秒後に案内トースト
-      setTimeout(()=>showToast("⚠️ Firebase Consoleで Firestore Rules を「allow read, write: if true」に変更してください"), 3000);
-    } else {
-      _setSyncStatus("err","接続エラー");
-    }
-  }
-}
+// 旧方式（全教室のアカウントと管理者パスワードを読み込む処理）は廃止
+async function _syncFromFirebase(){ return; }
 
 // Firestoreから教室データを読み込む
 async function _loadFromFirebase(email){
@@ -1487,6 +1457,7 @@ async function _loadFromFirebase(email){
 // Firestoreに教室データを保存（非同期・fire-and-forget）
 function _saveToFirebase(email, data){
   if(!_db) return;
+  _writeLog("save");
   _setSyncStatus("ing","保存中…");
   // 書き込み時刻を記録（onSnapshotが自分の書き込みかどうかの判定に使う）
   _lastLocalSaveTime = Date.now();
@@ -1501,6 +1472,7 @@ function _saveToFirebase(email, data){
 
 // Firestoreにアカウント一覧を保存
 function _saveAccountsToFirebase(accounts){
+  return; // 旧方式。アカウント一覧をまとめて書き込む処理は廃止
   if(!_db) return;
   accounts.forEach(acc => {
     _db.doc("accounts/"+_emailToId(acc.email)).set(acc)
@@ -1510,6 +1482,7 @@ function _saveAccountsToFirebase(accounts){
 
 // Firestoreからアカウント・教室データを削除
 function _deleteFromFirebase(email){
+  return; // 旧方式。ブラウザからの教室データ削除は廃止
   if(!_db) return;
   const id = _emailToId(email);
   _db.doc("accounts/"+id).delete().catch(()=>{});
@@ -1517,9 +1490,9 @@ function _deleteFromFirebase(email){
 }
 // =============================================
 
-const DEFAULT_ADMIN = "12345678";
-// 管理者パスワードを必ず "12345678" に初期化する
-localStorage.setItem("adminPass", DEFAULT_ADMIN);
+const DEFAULT_ADMIN = "";
+// 旧方式でこの端末に保存されていた、全教室のアカウント情報と管理者パスワードを削除する
+try{ localStorage.removeItem("accounts"); localStorage.removeItem("adminPass"); }catch(e){}
 let currentUser=null, trialData=[], enrollData=[], students=[], calEvents=[], monthlyData=[], noteBook={};
 let calYear=new Date().getFullYear(), calMonth=new Date().getMonth()+1;
 let editingEmail=null, adminPassShowing=false, resetVerified=false;
@@ -1582,18 +1555,76 @@ function copyText(t){ navigator.clipboard&&navigator.clipboard.writeText(t).catc
 function showScreen(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); document.getElementById(id).classList.add("active"); }
 function backToLogin(){ resetVerified=false; document.getElementById("resetStep2").style.display="none"; document.getElementById("resetBtn").textContent="次へ"; showScreen("screen-login"); }
 
-async function doLogin(){
-  const email=document.getElementById("loginEmail").value.trim();
-  const pass=document.getElementById("loginPass").value;
-  const errEl=document.getElementById("loginErr");
-  let a=getAccounts().find(x=>x.email===email&&x.password===pass);
-  if(!a && _db){
-    // localStorageにアカウントがない場合、Firestoreから最新を取得して再試行
-    await _syncFromFirebase();
-    a=getAccounts().find(x=>x.email===email&&x.password===pass);
+// ======== Googleログイン ========
+let _loggingIn=false, _lastLogAt=0;
+function _showLoginError(msg){ const el=document.getElementById("loginErr"); if(!el) return; el.textContent=msg; el.style.display=msg?"block":"none"; }
+async function doGoogleLogin(){
+  _showLoginError("");
+  if(!_auth){ _showLoginError("ログインの準備ができていません。ページを再読み込みしてください"); return; }
+  const provider=new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({hd:"igo-inc.jp", prompt:"select_account"}); // 利用できるかどうかは登録の一覧（allowedUsers）で判定する
+  try{
+    await _auth.signInWithPopup(provider);
+  }catch(e){
+    if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"){
+      try{ await _auth.signInWithRedirect(provider); }catch(e2){ _showLoginError("ログインできませんでした（"+e2.code+"）"); }
+      return;
+    }
+    if(e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request"){
+      _showLoginError("ログインできませんでした（"+(e.code||e.message)+"）");
+    }
   }
-  if(!a){ errEl.style.display="block"; return; }
-  errEl.style.display="none";
+}
+function doLogin(){ return doGoogleLogin(); }
+// 操作の記録（誰が・いつ・何をしたか）。保存は1分に1回までにまとめる
+function _writeLog(action){
+  try{
+    if(!_db||!_auth||!_auth.currentUser) return;
+    const now=Date.now();
+    if(action==="save"){ if(now-_lastLogAt<60000) return; _lastLogAt=now; }
+    _db.collection("logs").add({
+      email:(_auth.currentUser.email||"").toLowerCase(),
+      action:action,
+      classroom:(currentUser&&currentUser.email)||"",
+      at:firebase.firestore.FieldValue.serverTimestamp()
+    }).catch(()=>{});
+  }catch(e){}
+}
+// ログインしたGoogleアカウントが登録済みか確認し、担当の教室に入る
+async function _onAuthUser(user){
+  if(currentUser||_loggingIn) return;
+  _loggingIn=true;
+  try{
+    const loginEmail=(user.email||"").toLowerCase();
+    let allowSnap=null;
+    try{ allowSnap=await _db.doc("allowedUsers/"+loginEmail).get({source:"server"}); }catch(e){ allowSnap=null; }
+    if(!allowSnap||!allowSnap.exists||!allowSnap.data().classroom){
+      await _auth.signOut();
+      _showLoginError("このアカウント（"+loginEmail+"）は登録されていません。システム担当（佐藤）に連絡してください");
+      return;
+    }
+    const cid=allowSnap.data().classroom;
+    const accSnap=await _db.doc("accounts/"+cid).get();
+    const acc=accSnap.exists?Object.assign({},accSnap.data()):{classroom:cid};
+    delete acc.password;
+    acc.email=cid; // 既存の処理では教室IDを email として扱う
+    acc.loginEmail=loginEmail;
+    // 他の教室のデータがこの端末に残っていれば削除する
+    try{ Object.keys(localStorage).forEach(k=>{ if(k.indexOf("ud_")===0&&k!=="ud_"+cid) localStorage.removeItem(k); }); }catch(e){}
+    _showLoginError("");
+    await _enterClassroom(acc);
+    _writeLog("login");
+  }catch(e){
+    console.warn("ログインエラー:",e);
+    _showLoginError("データを読み込めませんでした（"+(e.code||e.message)+"）。もう一度お試しください");
+    try{ await _auth.signOut(); }catch(_e){}
+    currentUser=null;
+  }finally{
+    _loggingIn=false;
+  }
+}
+async function _enterClassroom(a){
+  const email=a.email;
   currentUser=a;
   // Firestoreから最新データを取得（別デバイスの変更を反映）
   const fbData = await _loadFromFirebase(email);
@@ -1668,9 +1699,10 @@ async function doLogin(){
 function doLogout(){
   if(currentUser) saveUserData(currentUser.email,{trial:trialData,enroll:enrollData,students,monthly:monthlyData,calEvents,taskBoards,taskStaff,wifiData:window._wifiData||{},inventoryData:inventoryData||[],noteBook:noteBook||{}});
   _stopRealtimeSync();
+  _writeLog("logout");
   currentUser=null;
-  document.getElementById("loginEmail").value="";
-  document.getElementById("loginPass").value="";
+  if(_auth) _auth.signOut().catch(()=>{});
+  _showLoginError("");
   showScreen("screen-login");
 }
 
@@ -2941,9 +2973,9 @@ function renderIdPassInfo(){
     `<div class="idr"><div class="idl">URL</div><div class="idv" style="cursor:default;background:#f0f4f6">${urlHtml}</div><button class="cpb" onclick="copyText('${islandUrl}')" title="コピー">📋</button></div>`+
     idRow("講師ID","teacherId")+
     idRow("講師PASS","teacherPass")+
-    fixedRow("体験ID","guest")+
-    fixedRow("体験PASS","actiadmin")+
-    fixedRow("マスターPW","12345678");
+    fixedRow("体験ID",currentUser.islandGuestId||"—")+
+    fixedRow("体験PASS",currentUser.islandGuestPass||"—")+
+    fixedRow("マスターPW",currentUser.islandMasterPw||"—");
 }
 function editAccountField(field,el,isPass){
   if(!currentUser) return;
@@ -2959,9 +2991,12 @@ function editAccountField(field,el,isPass){
   const save=()=>{
     const v=input.value||"";
     currentUser[field]=v;
-    // 永続化（accountsへ反映）
-    const acc=getAccounts(); const idx=acc.findIndex(x=>x.email===currentUser.email);
-    if(idx>=0){ acc[idx][field]=v; saveAccounts(acc); }
+    // 永続化（この教室のアカウント情報だけを更新）
+    if(_db&&field!=="password"&&field!=="email"&&field!=="loginEmail"){
+      _db.doc("accounts/"+currentUser.email).update({[field]:v})
+        .then(()=>_writeLog("edit-account"))
+        .catch(e=>{ console.warn("教室情報の保存エラー:",e); showToast("⚠️ 教室情報を保存できませんでした"); });
+    }
     renderIdPassInfo();
   };
   input.onblur=save;
