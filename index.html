@@ -749,7 +749,10 @@ tr td.cell-transfer{background:#d8f5a8!important;font-weight:600}
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <div class="pt"><span class="dot"></span>学習ノート</div>
           <a href="https://admin.acti-island.com/login" target="_blank" rel="noopener" class="btn btn-g btn-sm" style="text-decoration:none">🛠 管理システム</a>
-          <a href="https://sites.google.com/igo-inc.jp/kaiko-kenshu-library/%E3%83%9B%E3%83%BC%E3%83%A0" target="_blank" rel="noopener" class="btn btn-g btn-sm" style="text-decoration:none">📚 教室運営ライブラリ</a>
+          <span style="display:inline-flex;gap:2px;align-items:center">
+            <button class="btn btn-g btn-sm" id="nbSheetBtn" onclick="openNbSheet()" title="この教室のスプレッドシートを開く">📊 スプシ</button>
+            <button class="btn btn-g btn-sm" onclick="openNbSheetSetting()" title="スプシのURLを設定" style="padding-left:7px;padding-right:7px">⚙</button>
+          </span>
           <button class="btn btn-g btn-sm" onclick="nbPrevDate()">◀</button>
           <span id="nbDateLabel" style="font-size:14px;font-weight:700;color:var(--teal);min-width:110px;text-align:center"></span>
           <button class="btn btn-g btn-sm" onclick="nbNextDate()">▶</button>
@@ -1002,6 +1005,19 @@ tr td.cell-transfer{background:#d8f5a8!important;font-weight:600}
   <div style="display:flex;gap:8px;margin-top:12px">
     <button class="btn btn-p" style="flex:1;justify-content:center" onclick="saveNbCustomOrder()">💾 保存</button>
     <button class="btn btn-g" style="flex:1;justify-content:center" onclick="closeModal('nbCustomOrderModal')">キャンセル</button>
+  </div>
+</div></div>
+
+<!-- 学習ノート スプシURL設定モーダル（教室ごとに保存） -->
+<div class="modal-overlay" id="nbSheetModal"><div class="modal" style="max-width:460px">
+  <div class="mh"><div class="mt">📊 スプシのURL設定</div><button class="mc" onclick="closeModal('nbSheetModal')">×</button></div>
+  <div style="font-size:12px;color:var(--text-sub);margin-bottom:10px">この教室で使うスプレッドシートのURLを貼り付けてください。教室ごとに別々に保存されます。</div>
+  <div class="mfg"><label>スプシのURL</label><input id="nbSheetUrlInput" type="url" placeholder="https://docs.google.com/spreadsheets/d/..." style="width:100%"></div>
+  <div id="nbSheetErr" style="display:none;color:#d9534f;font-size:12px;margin-top:6px"></div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button class="btn btn-p" style="flex:1;justify-content:center" onclick="saveNbSheetUrl()">💾 保存</button>
+    <button class="btn btn-g" style="flex:1;justify-content:center" onclick="clearNbSheetUrl()">🗑 クリア</button>
+    <button class="btn btn-g" style="flex:1;justify-content:center" onclick="closeModal('nbSheetModal')">キャンセル</button>
   </div>
 </div></div>
 
@@ -3972,6 +3988,46 @@ function deleteLearnRecord(entryId){
   } else {
     openLearnAlbum();
   }
+}
+
+// ===== 学習ノート：教室ごとのスプシURL =====
+// 保存先：教室データの wifiData.nbSheetUrl（既存の保存経路をそのまま利用）
+function _getNbSheetUrl(){ return (window._wifiData&&window._wifiData.nbSheetUrl)||""; }
+function _isSafeSheetUrl(u){
+  try{ const x=new URL(u); return x.protocol==="https:"; }catch(e){ return false; }
+}
+function openNbSheet(){
+  const url=_getNbSheetUrl();
+  if(!url||!_isSafeSheetUrl(url)){ openNbSheetSetting(); return; }
+  const w=window.open(url,"_blank","noopener");
+  if(w) w.opener=null;
+}
+function openNbSheetSetting(){
+  document.getElementById("nbSheetUrlInput").value=_getNbSheetUrl();
+  const err=document.getElementById("nbSheetErr"); err.style.display="none"; err.textContent="";
+  openModal("nbSheetModal");
+  setTimeout(()=>{ const i=document.getElementById("nbSheetUrlInput"); if(i) i.focus(); },50);
+}
+function saveNbSheetUrl(){
+  const v=(document.getElementById("nbSheetUrlInput").value||"").trim();
+  const err=document.getElementById("nbSheetErr");
+  if(!v){ clearNbSheetUrl(); return; }
+  if(!_isSafeSheetUrl(v)){ err.textContent="https:// から始まるURLを入力してください"; err.style.display="block"; return; }
+  if(!/^https:\/\/docs\.google\.com\/spreadsheets\//.test(v) && !confirm("GoogleスプレッドシートのURLではないようです。このまま保存しますか？")) return;
+  if(!window._wifiData) window._wifiData={};
+  window._wifiData.nbSheetUrl=v;
+  if(typeof saveData==="function") saveData();
+  closeModal("nbSheetModal");
+  showToast("スプシのURLを保存しました✨");
+}
+function clearNbSheetUrl(){
+  if(!window._wifiData) window._wifiData={};
+  if(!window._wifiData.nbSheetUrl){ closeModal("nbSheetModal"); return; }
+  if(!confirm("この教室のスプシURLを削除しますか？")) return;
+  delete window._wifiData.nbSheetUrl;
+  if(typeof saveData==="function") saveData();
+  closeModal("nbSheetModal");
+  showToast("スプシのURLを削除しました");
 }
 
 // ===== 学習ノート =====
